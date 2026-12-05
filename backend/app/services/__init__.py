@@ -13,6 +13,7 @@ from app.services.env_observe import EnvObserveService
 from app.services.schedule import ScheduleService
 from app.services.sale_contract import SaleContractService
 from app.services.ship_schedule import ShipScheduleService
+from app.services.nav_review import NavReviewService
 from app.services.env_assess import EnvAssessService
 from app.services.trace_link import TraceLinkService
 from app.services.patrol import PatrolService
@@ -35,6 +36,7 @@ SERVICES: dict[str, BaseModuleService] = {
     "schedule": ScheduleService(),
     "sale_contract": SaleContractService(),
     "ship_schedule": ShipScheduleService(),
+    "nav_review": NavReviewService(),
     "env_assess": EnvAssessService(),
     "trace_link": TraceLinkService(),
     "patrol": PatrolService(),

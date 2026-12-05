@@ -30,6 +30,37 @@ class Store:
     def connect(self):
         return sqlite3.connect(self.path, timeout=10)
 
+    def reopen(self, path: str | Path) -> None:
+        """切换到另一个数据库文件并补齐表结构与种子数据（测试隔离用）。"""
+        self.path = Path(path)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with closing(self.connect()) as db, db:
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS modules (name TEXT PRIMARY KEY, records TEXT NOT NULL)"
+            )
+            db.executemany(
+                "INSERT OR IGNORE INTO modules VALUES (?,?)",
+                [
+                    (name, json.dumps(rows, ensure_ascii=False))
+                    for name, rows in SEED_ROWS.items()
+                ],
+            )
+
+    def active_connection(self):
+        """返回事务内当前连接；非事务上下文为 None。"""
+        active = self.active.get()
+        return active[0] if active else None
+
+    def write_module_rows(self, module: str, rows: list) -> None:
+        """在当前 edit 事务内改写另一个模块的 JSON 快照（与主模块同提交）。"""
+        db = self.active_connection()
+        if db is None:
+            raise RuntimeError("write_module_rows 只能在 store.edit 事务内调用")
+        db.execute(
+            "UPDATE modules SET records=? WHERE name=?",
+            (json.dumps(rows, ensure_ascii=False), module),
+        )
+
     @contextmanager
     def edit(self, module):
         with closing(self.connect()) as db, db:

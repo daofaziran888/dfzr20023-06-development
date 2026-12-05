@@ -95,6 +95,7 @@ body {
 .app-title {
   font-size: 18px;
   padding: 0 9px;
+  white-space: nowrap;
 }
 .nav-item {
   padding: 8px 11px;

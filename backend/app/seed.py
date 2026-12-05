@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from app.nav_seed import NAV_ENV_ROWS, NAV_REVIEW_ROWS, NAV_SCHEDULE_ROWS
+
 SEED_ROWS: dict[str, list[dict[str, Any]]] = {
     "aquafarm": [
         {
@@ -264,7 +266,7 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
             "浪高": "0.3m", "降水量": "2mm", "记录员": "黄志强",
             "对养殖影响": "海况恢复，水质检测正常"
         },
-    ],
+    ] + NAV_ENV_ROWS,
     "schedule": [
         {
             "id": 1, "status": "已确认", "pending": False, "abnormal": False,
@@ -296,7 +298,7 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
             "班次": "白班", "交接事项": "增氧机故障报修", "督导人": "陈海生",
             "备注": "设备故障，已报修"
         },
-    ],
+    ] + NAV_SCHEDULE_ROWS,
     "sale_contract": [
         {
             "id": 1, "status": "已确认", "pending": False, "abnormal": False,
@@ -361,6 +363,8 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
             "燃料消耗": "80L"
         },
     ],
+    # 限航复核单：按航段浪高复核出航窗口的聚合业务（含观测/许可/签出/待办/事件）。
+    "nav_review": NAV_REVIEW_ROWS,
     "env_assess": [
         {
             "id": 1, "status": "已确认", "pending": False, "abnormal": False,
